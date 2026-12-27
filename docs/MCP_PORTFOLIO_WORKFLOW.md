@@ -34,14 +34,14 @@ Archivo fuente: [`supabase/portfolio_schema.sql`](../supabase/portfolio_schema.s
 | `headline_es` / `headline_en` | `text` | Rol / titular |
 | `bio_es` / `bio_en` | `text` | Biografía corta |
 | `location`, `email`, `phone` | `text` | Datos de contacto |
-| `github_url`, `linkedin_url` | `text` | Perfiles sociales |
+| `github_url`, `linkedin_url`, `cv_url` | `text` | Perfiles sociales y URL pública del CV (`cv.pdf` en `portfolio-media`) |
 | `available_for_work` | `boolean` | Estado de disponibilidad |
 | `published` | `boolean` | Controla visibilidad pública vía RLS |
 
 ### Storage Bucket: `portfolio-media`
 - **Lectura pública** (`SELECT` para `anon` y `authenticated`).
 - **Escritura / actualización / borrado** solo para `authenticated` con `auth.jwt() ->> 'email' = 'richardalfaromanzano@gmail.com'`.
-- Tipos permitidos: `png`, `jpeg`, `webp`, `avif` (límite 5 MB por archivo).
+- Tipos permitidos: `png`, `jpeg`, `webp`, `avif`, `pdf` (límite 10 MB por archivo).
 
 ## 2. Reglas de Seguridad (RLS)
 - `SELECT` público únicamente cuando `published = true`.
@@ -50,7 +50,17 @@ Archivo fuente: [`supabase/portfolio_schema.sql`](../supabase/portfolio_schema.s
 
 ## 3. Pasos para actualizar el portafolio vía IA / MCP
 
-1. **Conectar Supabase MCP** al proyecto `rpiekhvxzvlvkusmxalz` con un token con permisos mínimos (solo proyecto `PORTAFOLIO`).
+1. **Conectar Supabase MCP** al proyecto `rpiekhvxzvlvkusmxalz` en `~/.gemini/config/mcp_config.json` (o desde **Plugins > Installed > MCP Servers > Add > + Custom**):
+   ```json
+   {
+     "mcpServers": {
+       "supabase-portfolio": {
+         "url": "https://mcp.supabase.com/mcp?project_ref=rpiekhvxzvlvkusmxalz"
+       }
+     }
+   }
+   ```
+   Luego pulsa **Authenticate** junto a `supabase-portfolio` para completar el flujo OAuth 2.1 con `richardalfaromanzano@gmail.com`.
 2. **Revisar estado actual** antes de escribir:
    ```sql
    SELECT slug, title_es, visibility_type, featured, display_order, published
