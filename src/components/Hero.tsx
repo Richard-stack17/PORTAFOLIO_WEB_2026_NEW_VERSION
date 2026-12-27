@@ -1,7 +1,19 @@
 import { useTranslations } from 'next-intl';
+import type { ProfileSettings } from '@/types/portfolio';
 
-export default function Hero() {
+interface HeroProps {
+  profile?: ProfileSettings;
+  locale?: string;
+}
+
+export default function Hero({ profile, locale }: HeroProps) {
   const t = useTranslations('Hero');
+  const isEn = locale === 'en';
+  const linkedinUrl =
+    profile?.linkedin_url ||
+    'https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/';
+  const githubUrl = profile?.github_url || 'https://github.com/Richard-stack17';
+  const cvUrl = profile?.cv_url || null;
 
   return (
     <section id="home" className="min-h-screen flex flex-col items-center justify-center pt-28 pb-20 px-6 relative overflow-hidden bg-transparent transition-colors duration-500">
@@ -54,14 +66,27 @@ export default function Hero() {
               </a>
               
               <a href="#contact" className="px-6 py-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 backdrop-blur-sm text-slate-900 dark:text-slate-100 font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 shadow-sm text-sm">
-                Contáctame <i className="bx bx-message-rounded-dots text-lg"></i>
+                {isEn ? 'Contact me' : 'Contáctame'} <i className="bx bx-message-rounded-dots text-lg"></i>
               </a>
 
+              {cvUrl && (
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="px-5 py-3 border border-primary/40 bg-primary/10 text-primary font-bold rounded-xl hover:bg-primary/20 transition-colors flex items-center gap-2 text-sm"
+                >
+                  <i className="bx bx-download text-lg"></i>
+                  {isEn ? 'Download CV' : 'Descargar CV'}
+                </a>
+              )}
+
               <div className="flex gap-3 ml-2">
-                <a href="https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/" target="_blank" className="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all shadow-sm">
+                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all shadow-sm">
                   <i className="bx bxl-linkedin text-xl"></i>
                 </a>
-                <a href="https://github.com/Richard-stack17" target="_blank" className="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all shadow-sm">
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all shadow-sm">
                   <i className="bx bxl-github text-xl"></i>
                 </a>
               </div>

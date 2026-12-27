@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { getAdminEmail } from '@/lib/supabase/config';
-import type { ProjectInput } from '@/types/portfolio';
+import type { ProfileSettingsLinksInput, ProjectInput } from '@/types/portfolio';
 
 async function requireAdminSession() {
   const supabase = await createServerSupabaseClient();
@@ -123,6 +123,44 @@ export async function toggleProjectFlagAction(
     return {
       ok: false,
       error: err instanceof Error ? err.message : 'Error al actualizar el estado.',
+    };
+  }
+}
+
+export async function saveProfileLinksAction(
+  input: ProfileSettingsLinksInput
+): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const { supabase } = await requireAdminSession();
+
+    const sanitizeUrl = (value: string | null): string | null => {
+      const trimmed = value?.trim() || '';
+      if (!trimmed) return null;
+      if (!/^https?:\/\//i.test(trimmed)) {
+        throw new Error(`URL inválida: ${trimmed}. Usa https://...`);
+      }
+      return trimmed;
+    };
+
+    const payload = {
+      github_url: sanitizeUrl(input.github_url),
+      linkedin_url: sanitizeUrl(input.linkedin_url),
+      cv_url: sanitizeUrl(input.cv_url),
+    };
+
+    const { error } = await supabase
+      .from('profile_settings')
+      .update(payload)
+      .eq('key', 'main');
+
+    if (error) return { ok: false, error: error.message };
+
+    revalidatePortfolioPaths();
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Error al actualizar el perfil.',
     };
   }
 }

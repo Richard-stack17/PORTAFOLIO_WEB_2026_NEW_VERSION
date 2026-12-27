@@ -19,18 +19,22 @@ import {
   X,
   CheckCircle2,
   AlertCircle,
+  FileText,
+  Save,
 } from 'lucide-react';
-import type { Project, ProjectInput, ProjectVisibility } from '@/types/portfolio';
+import type { ProfileSettings, Project, ProjectInput, ProjectVisibility } from '@/types/portfolio';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import {
   saveProjectAction,
   deleteProjectAction,
   toggleProjectFlagAction,
+  saveProfileLinksAction,
   signOutAdminAction,
 } from './actions';
 
 interface AdminDashboardProps {
   initialProjects: Project[];
+  initialProfile: ProfileSettings | null;
   adminEmail: string;
   initialError: string | null;
 }
@@ -77,11 +81,17 @@ function fromCsv(text: string): string[] {
 
 export default function AdminDashboard({
   initialProjects,
+  initialProfile,
   adminEmail,
   initialError,
 }: AdminDashboardProps) {
   const router = useRouter();
   const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [githubUrl, setGithubUrl] = useState(initialProfile?.github_url ?? '');
+  const [linkedinUrl, setLinkedinUrl] = useState(initialProfile?.linkedin_url ?? '');
+  const [cvUrl, setCvUrl] = useState(initialProfile?.cv_url ?? '');
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [uploadingCv, setUploadingCv] = useState(false);
   const [editing, setEditing] = useState<ProjectInput | null>(null);
   const [highlightsEsText, setHighlightsEsText] = useState('');
   const [highlightsEnText, setHighlightsEnText] = useState('');
@@ -99,6 +109,75 @@ export default function AdminDashboard({
   const showMessage = (type: 'success' | 'error', message: string) => {
     setFeedback({ type, message });
     setTimeout(() => setFeedback(null), 4500);
+  };
+
+  const handleUploadCv = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      showMessage('error', 'Selecciona un archivo PDF válido.');
+      event.target.value = '';
+      return;
+    }
+
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) {
+      showMessage('error', 'Supabase no está configurado para subir el CV.');
+      return;
+    }
+
+    setUploadingCv(true);
+    try {
+      const { error } = await supabase.storage
+        .from('portfolio-media')
+        .upload('cv.pdf', file, { upsert: true, contentType: 'application/pdf' });
+
+      if (error) throw error;
+
+      const { data: pubData } = supabase.storage
+        .from('portfolio-media')
+        .getPublicUrl('cv.pdf');
+
+      const versionedUrl = `${pubData.publicUrl}?v=${Date.now()}`;
+      setCvUrl(versionedUrl);
+      const res = await saveProfileLinksAction({
+        github_url: githubUrl || null,
+        linkedin_url: linkedinUrl || null,
+        cv_url: versionedUrl,
+      });
+      if (!res.ok) {
+        showMessage('error', res.error || 'CV subido, pero no se pudo guardar el enlace.');
+        return;
+      }
+      showMessage('success', 'CV actualizado en portfolio-media/cv.pdf y conectado al botón.');
+      router.refresh();
+    } catch (err) {
+      showMessage('error', err instanceof Error ? err.message : 'Error al subir cv.pdf.');
+    } finally {
+      setUploadingCv(false);
+      event.target.value = '';
+    }
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingProfile(true);
+    try {
+      const res = await saveProfileLinksAction({
+        github_url: githubUrl || null,
+        linkedin_url: linkedinUrl || null,
+        cv_url: cvUrl || null,
+      });
+      if (!res.ok) {
+        showMessage('error', res.error || 'No se pudo actualizar el perfil.');
+        return;
+      }
+      showMessage('success', 'Enlaces de perfil y CV guardados.');
+      router.refresh();
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const openNew = () => {
@@ -315,6 +394,80 @@ export default function AdminDashboard({
             <span>{feedback.message}</span>
           </div>
         )}
+
+        {/* Perfil público y CV */}
+        <section className="mb-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-white">Perfil público y CV</h2>
+              <p className="text-xs text-slate-400">
+                Actualiza enlaces sociales y reemplaza <code>cv.pdf</code> en <code>portfolio-media</code>.
+              </p>
+            </div>
+            {cvUrl && (
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Ver CV actual
+              </a>
+            )}
+          </div>
+
+          <form onSubmit={handleSaveProfile} className="grid gap-3 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-4">
+              <label className="mb-1 block text-xs font-medium text-slate-400">GitHub URL</label>
+              <input
+                type="url"
+                value={githubUrl}
+                onChange={(e) => setGithubUrl(e.target.value)}
+                placeholder="https://github.com/..."
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              />
+            </div>
+            <div className="md:col-span-4">
+              <label className="mb-1 block text-xs font-medium text-slate-400">LinkedIn URL</label>
+              <input
+                type="url"
+                value={linkedinUrl}
+                onChange={(e) => setLinkedinUrl(e.target.value)}
+                placeholder="https://www.linkedin.com/in/..."
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-2 md:col-span-4 md:justify-end">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700">
+                {uploadingCv ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                <span>Subir cv.pdf</span>
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="hidden"
+                  onChange={handleUploadCv}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={savingProfile}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              >
+                {savingProfile ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Save className="h-3.5 w-3.5" />
+                )}
+                <span>Guardar perfil</span>
+              </button>
+            </div>
+          </form>
+        </section>
 
         <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
           <span>{projects.length} proyecto(s) registrados</span>

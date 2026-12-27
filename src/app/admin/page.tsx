@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { getAdminEmail } from '@/lib/supabase/config';
-import type { Project } from '@/types/portfolio';
+import type { ProfileSettings, Project } from '@/types/portfolio';
 import AdminDashboard from './AdminDashboard';
 
 export const dynamic = 'force-dynamic';
@@ -20,15 +20,23 @@ export default async function AdminPage() {
     redirect('/admin/login');
   }
 
-  const { data, error } = await supabase
-    .from('projects')
-    .select('*')
-    .order('display_order', { ascending: true })
-    .order('created_at', { ascending: false });
+  const [{ data, error }, { data: profileData }] = await Promise.all([
+    supabase
+      .from('projects')
+      .select('*')
+      .order('display_order', { ascending: true })
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('profile_settings')
+      .select('*')
+      .eq('key', 'main')
+      .maybeSingle(),
+  ]);
 
   return (
     <AdminDashboard
       initialProjects={(data ?? []) as Project[]}
+      initialProfile={(profileData ?? null) as ProfileSettings | null}
       adminEmail={user.email}
       initialError={error?.message ?? null}
     />

@@ -61,7 +61,14 @@ export interface ProfileSettings {
   phone: string | null;
   github_url: string | null;
   linkedin_url: string | null;
+  cv_url?: string | null;
   available_for_work: boolean;
   published: boolean;
   updated_at?: string;
+}
+
+export interface ProfileSettingsLinksInput {
+  github_url: string | null;
+  linkedin_url: string | null;
+  cv_url: string | null;
 }

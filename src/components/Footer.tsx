@@ -1,8 +1,13 @@
 import {useTranslations} from 'next-intl';
+import type { ProfileSettings } from '@/types/portfolio';
 
-export default function Footer() {
+export default function Footer({ profile }: { profile?: ProfileSettings }) {
   const t = useTranslations('Footer');
   const tNav = useTranslations('Navbar');
+  const githubUrl = profile?.github_url || 'https://github.com/Richard-stack17';
+  const linkedinUrl =
+    profile?.linkedin_url ||
+    'https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/';
 
   return (
     <footer 
@@ -82,7 +87,7 @@ export default function Footer() {
             </h4>
             
             <div className="flex gap-4">
-              <a href="https://github.com/Richard-stack17" target="_blank" rel="noopener noreferrer" 
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" 
                  className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-[#00D5FF] transition-all hover:scale-110"
                  style={{
                    backdropFilter: 'blur(12px)',
@@ -92,7 +97,7 @@ export default function Footer() {
                  }}>
                 <i className="bx bxl-github text-2xl"></i>
               </a>
-              <a href="https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/" target="_blank" rel="noopener noreferrer" 
+              <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" 
                  className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-[#00D5FF] transition-all hover:scale-110"
                  style={{
                    backdropFilter: 'blur(12px)',

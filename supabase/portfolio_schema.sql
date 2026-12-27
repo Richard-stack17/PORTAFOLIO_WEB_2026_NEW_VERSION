@@ -66,10 +66,13 @@ CREATE TABLE IF NOT EXISTS public.profile_settings (
   phone              text,
   github_url         text,
   linkedin_url       text,
+  cv_url             text,
   available_for_work boolean NOT NULL DEFAULT true,
   published          boolean NOT NULL DEFAULT true,
   updated_at         timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.profile_settings ADD COLUMN IF NOT EXISTS cv_url text;
 
 -- Trigger para actualizar updated_at automáticamente
 CREATE OR REPLACE FUNCTION public.set_updated_at()
@@ -178,8 +181,8 @@ VALUES (
   'portfolio-media',
   'portfolio-media',
   true,
-  5242880, -- 5 MB
-  ARRAY['image/png', 'image/jpeg', 'image/webp', 'image/avif']
+  10485760, -- 10 MB
+  ARRAY['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'application/pdf']
 )
 ON CONFLICT (id) DO UPDATE SET
   public = true,
@@ -241,7 +244,7 @@ INSERT INTO public.profile_settings (
   'richardalfaromanzano@gmail.com',
   '+51 907 910 829',
   'https://github.com/Richard-stack17',
-  'https://www.linkedin.com',
+  'https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/',
   true,
   true
 )
@@ -288,7 +291,7 @@ INSERT INTO public.projects (
     'ERP / POS',
     'public_demo',
     'https://loomflow-erp-demo.vercel.app',
-    'https://github.com/Richard-stack17/loomflow-erp-demo',
+    NULL,
     '/img/projects/web/image.png',
     ARRAY['/img/projects/web/image.png', '/img/projects/web/image2.png', '/img/projects/web/image3.png'],
     true,
@@ -299,17 +302,17 @@ INSERT INTO public.projects (
     'sistema-asistencia-qr-docentes',
     'Sistema de Asistencia QR (Docentes)',
     'QR Attendance System (Teachers)',
-    'Control de asistencia escolar y docente mediante códigos QR en tiempo real con Laravel 12 y PostgreSQL/Supabase.',
-    'Real-time school and teacher attendance tracking using QR codes built with Laravel 12 and PostgreSQL/Supabase.',
-    'Plataforma institucional que automatiza el registro y validación de asistencia docente y escolar mediante escaneo de códigos QR. Incorpora control de acceso por roles, justificaciones, reportes automáticos PDF/Excel y dashboards analíticos operativos.',
-    'Institutional platform automating teacher and student attendance tracking via QR code scanning. Features role-based access control, excuse workflows, automated PDF/Excel exports, and operational KPI dashboards.',
-    '["Generación y escaneo rápido de códigos QR con validación en tiempo real", "Arquitectura MVC en Laravel 12 con persistencia PostgreSQL / Supabase", "Control de permisos por roles y reportes automatizados en PDF y Excel", "Dashboards de puntualidad, faltas y métricas institucionales"]'::jsonb,
-    '["Fast QR code generation and scanning with real-time validation", "Laravel 12 MVC architecture backed by PostgreSQL / Supabase", "Role-based access control with automated PDF and Excel reporting", "Punctuality, absence, and institutional KPI dashboards"]'::jsonb,
-    ARRAY['Laravel 12', 'PHP', 'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Vite'],
+    'Control de asistencia docente por QR en tiempo real con Laravel 12, PostgreSQL (Supabase), RLS y reportes DomPDF.',
+    'Real-time teacher QR attendance system built with Laravel 12, PostgreSQL (Supabase), RLS, and DomPDF reports.',
+    'Plataforma institucional en modo demo solo lectura que automatiza el registro docente mediante escaneo QR en Base64. Incorpora control de acceso por roles (Director / Auxiliar), flujo de justificaciones, dashboards comparativos Pre-Test vs. Post-Test, exportación PDF/Excel sin Chromium y despliegue serverless con FrankenPHP.',
+    'Read-only interactive demo automating teacher attendance via Base64 QR codes. Features role-based access (Director / Assistant), excuse workflows, Pre-Test vs. Post-Test KPI dashboards, Chromium-free PDF/Excel exports, and serverless FrankenPHP deployment.',
+    '["Generación y escaneo QR en memoria (Base64) sin depender de disco local", "Arquitectura Laravel 12 sobre PostgreSQL Supabase con RLS en 21/21 tablas", "Middleware global de solo lectura, rate limiting y protección CSRF endurecida", "Reportes PDF ligeros con DomPDF dentro de contenedor Docker/FrankenPHP en Vercel"]'::jsonb,
+    '["In-memory Base64 QR generation and scanning with zero local disk dependency", "Laravel 12 on Supabase PostgreSQL with RLS enabled across 21/21 tables", "Global read-only demo middleware, rate limiting, and hardened CSRF cookies", "Lightweight DomPDF reports running in Docker/FrankenPHP on Vercel"]'::jsonb,
+    ARRAY['Laravel 12', 'PHP', 'PostgreSQL', 'Supabase', 'RLS', 'DomPDF', 'FrankenPHP', 'Tailwind CSS'],
     'EdTech / Full Stack',
     'public_demo',
-    'https://sistemadeasistenciaiep2028.totalh.net/',
-    NULL,
+    'https://asistencia-docentes-qr-demo.vercel.app',
+    'https://github.com/Richard-stack17/asistencia-docentes-qr-demo',
     '/img/projects/asistencia/image.png',
     ARRAY[
       '/img/projects/asistencia/image.png',
@@ -368,4 +371,20 @@ INSERT INTO public.projects (
     5,
     true
   )
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) DO UPDATE SET
+  title_es = EXCLUDED.title_es,
+  title_en = EXCLUDED.title_en,
+  summary_es = EXCLUDED.summary_es,
+  summary_en = EXCLUDED.summary_en,
+  description_es = EXCLUDED.description_es,
+  description_en = EXCLUDED.description_en,
+  architecture_highlights_es = EXCLUDED.architecture_highlights_es,
+  architecture_highlights_en = EXCLUDED.architecture_highlights_en,
+  tech_stack = EXCLUDED.tech_stack,
+  category = EXCLUDED.category,
+  visibility_type = EXCLUDED.visibility_type,
+  demo_url = EXCLUDED.demo_url,
+  repo_url = EXCLUDED.repo_url,
+  featured = EXCLUDED.featured,
+  display_order = EXCLUDED.display_order,
+  published = EXCLUDED.published;

@@ -2,10 +2,14 @@
 
 import { useTranslations } from 'next-intl';
 import { useForm, ValidationError } from '@formspree/react';
+import type { ProfileSettings } from '@/types/portfolio';
 
-export default function Contact() {
+export default function Contact({ profile }: { profile?: ProfileSettings }) {
   const t = useTranslations('Contact');
   const [state, handleSubmit] = useForm('mpqbyykp');
+  const linkedinUrl =
+    profile?.linkedin_url ||
+    'https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/';
 
   return (
     <section id="contact" className="py-24 bg-transparent relative overflow-hidden">
@@ -61,7 +65,7 @@ export default function Contact() {
                 <i className="bx bx-envelope text-lg"></i>
                 {t('email')}
               </a>
-              <a href="https://www.linkedin.com/in/richard-ailton-alfaro-manzano-194446357/" target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-background text-foreground font-medium rounded-md border border-border hover:border-primary hover:text-primary transition-colors shadow-sm flex items-center justify-center gap-2">
+              <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-background text-foreground font-medium rounded-md border border-border hover:border-primary hover:text-primary transition-colors shadow-sm flex items-center justify-center gap-2">
                 <i className="bx bxl-linkedin text-lg"></i>
                 {t('linkedin')}
               </a>
