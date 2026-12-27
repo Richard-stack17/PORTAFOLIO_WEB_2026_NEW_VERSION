@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   X,
   ChevronLeft,
@@ -12,6 +12,7 @@ import {
   Code2,
   Layers,
   CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import type { Project } from '@/types/portfolio';
 
@@ -24,6 +25,7 @@ export default function Projects({ projects, locale }: ProjectsProps) {
   const isEn = locale === 'en';
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [imageLoading, setImageLoading] = useState(false);
 
   const getGallery = (p: Project): string[] => {
     if (p.gallery_urls && p.gallery_urls.length > 0) return p.gallery_urls;
@@ -36,29 +38,67 @@ export default function Projects({ projects, locale }: ProjectsProps) {
     if (imgs.length === 0) return;
     setSelectedProject(project);
     setCurrentImageIndex(0);
+    setImageLoading(false);
     document.body.style.overflow = 'hidden';
   };
 
-  const closeGallery = () => {
+  const closeGallery = useCallback(() => {
     setSelectedProject(null);
+    setImageLoading(false);
     document.body.style.overflow = 'auto';
-  };
+  }, []);
 
-  const nextImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!selectedProject) return;
-    const imgs = getGallery(selectedProject);
-    setCurrentImageIndex((prev) => (prev + 1) % imgs.length);
-  };
+  const goToIndex = useCallback((idx: number) => {
+    setCurrentImageIndex((prev) => {
+      if (prev === idx) return prev;
+      setImageLoading(true);
+      return idx;
+    });
+  }, []);
 
-  const prevImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!selectedProject) return;
-    const imgs = getGallery(selectedProject);
-    setCurrentImageIndex((prev) => (prev - 1 + imgs.length) % imgs.length);
-  };
+  const nextImage = useCallback(
+    (e?: React.MouseEvent) => {
+      e?.stopPropagation();
+      if (!selectedProject) return;
+      const imgs = getGallery(selectedProject);
+      if (imgs.length <= 1) return;
+      setImageLoading(true);
+      setCurrentImageIndex((prev) => (prev + 1) % imgs.length);
+    },
+    [selectedProject]
+  );
+
+  const prevImage = useCallback(
+    (e?: React.MouseEvent) => {
+      e?.stopPropagation();
+      if (!selectedProject) return;
+      const imgs = getGallery(selectedProject);
+      if (imgs.length <= 1) return;
+      setImageLoading(true);
+      setCurrentImageIndex((prev) => (prev - 1 + imgs.length) % imgs.length);
+    },
+    [selectedProject]
+  );
 
   const selectedImages = selectedProject ? getGallery(selectedProject) : [];
+
+  // Preload all gallery images and bind keyboard navigation while lightbox is open
+  useEffect(() => {
+    if (!selectedProject) return;
+    const imgs = getGallery(selectedProject);
+    imgs.forEach((url) => {
+      const pre = new window.Image();
+      pre.src = url;
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeGallery();
+      else if (e.key === 'ArrowRight') nextImage();
+      else if (e.key === 'ArrowLeft') prevImage();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject, closeGallery, nextImage, prevImage]);
 
   return (
     <section id="projects" className="py-24 bg-muted/30">
@@ -272,40 +312,81 @@ export default function Projects({ projects, locale }: ProjectsProps) {
             <X size={32} />
           </button>
 
-          <div className="relative w-full max-w-5xl px-4 flex items-center justify-center gap-4">
-            {selectedImages.length > 1 && (
-              <button
-                type="button"
-                className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex-shrink-0"
-                onClick={prevImage}
-              >
-                <ChevronLeft size={32} />
-              </button>
-            )}
+            <div className="relative w-full max-w-5xl px-4 flex flex-col items-center gap-4">
+              <div className="w-full flex items-center justify-center gap-3 md:gap-4">
+                {selectedImages.length > 1 && (
+                  <button
+                    type="button"
+                    className="p-2.5 md:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex-shrink-0"
+                    onClick={prevImage}
+                    aria-label={isEn ? 'Previous image' : 'Imagen anterior'}
+                  >
+                    <ChevronLeft size={28} />
+                  </button>
+                )}
 
-            <div className="relative w-full aspect-video md:aspect-[16/10] overflow-hidden rounded-lg shadow-2xl bg-slate-900 flex items-center justify-center">
-              <img
-                src={selectedImages[currentImageIndex]}
-                alt={isEn ? selectedProject.title_en : selectedProject.title_es}
-                className="max-w-full max-h-full object-contain select-none"
-                onClick={(e) => e.stopPropagation()}
-              />
+                <div
+                  className="relative w-full aspect-video md:aspect-[16/10] overflow-hidden rounded-lg shadow-2xl bg-slate-900 flex items-center justify-center"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {imageLoading && (
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px]">
+                      <Loader2 className="h-8 w-8 animate-spin text-white/80" />
+                    </div>
+                  )}
+                  <img
+                    key={selectedImages[currentImageIndex]}
+                    src={selectedImages[currentImageIndex]}
+                    alt={`${isEn ? selectedProject.title_en : selectedProject.title_es} (${currentImageIndex + 1}/${selectedImages.length})`}
+                    onLoad={() => setImageLoading(false)}
+                    onError={() => setImageLoading(false)}
+                    className="max-w-full max-h-full object-contain select-none"
+                  />
 
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/60 text-white/90 px-4 py-2 rounded-full text-sm backdrop-blur-md border border-white/10">
-                {currentImageIndex + 1} / {selectedImages.length}
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 text-white/95 px-4 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md border border-white/10">
+                    {currentImageIndex + 1} / {selectedImages.length}
+                  </div>
+                </div>
+
+                {selectedImages.length > 1 && (
+                  <button
+                    type="button"
+                    className="p-2.5 md:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex-shrink-0"
+                    onClick={nextImage}
+                    aria-label={isEn ? 'Next image' : 'Siguiente imagen'}
+                  >
+                    <ChevronRight size={28} />
+                  </button>
+                )}
               </div>
-            </div>
 
-            {selectedImages.length > 1 && (
-              <button
-                type="button"
-                className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex-shrink-0"
-                onClick={nextImage}
-              >
-                <ChevronRight size={32} />
-              </button>
-            )}
-          </div>
+              {selectedImages.length > 1 && (
+                <div
+                  className="flex items-center justify-center gap-2 overflow-x-auto max-w-full pb-1 px-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {selectedImages.map((imgUrl, idx) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => goToIndex(idx)}
+                      className={`relative h-12 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all ${
+                        idx === currentImageIndex
+                          ? 'border-primary opacity-100 scale-105'
+                          : 'border-white/20 opacity-55 hover:opacity-90'
+                      }`}
+                      aria-label={`${isEn ? 'View image' : 'Ver imagen'} ${idx + 1}`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
         </div>
       )}
     </section>
