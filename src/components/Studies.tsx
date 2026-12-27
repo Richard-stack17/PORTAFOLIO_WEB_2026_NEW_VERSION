@@ -24,7 +24,7 @@ export default function Studies() {
       title: t('s3_title'),
       inst: t('s3_inst'),
       date: t('s3_date'),
-      img: "/assets/img/academla.png" // User's static asset
+      img: "/img/ui/academla.png" // Migrated from legacy assets/ to public/img/ui/
     }
   ];
 
