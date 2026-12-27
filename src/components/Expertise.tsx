@@ -127,7 +127,7 @@ export default function Expertise() {
 
               <div className="mt-12 p-6 bg-primary/5 rounded-xl border border-primary/10 text-center">
                 <p className="text-sm text-muted-foreground italic leading-relaxed">
-                  "El aprendizaje continuo y la adaptabilidad son las bases de mi crecimiento profesional."
+                  &ldquo;El aprendizaje continuo y la adaptabilidad son las bases de mi crecimiento profesional.&rdquo;
                 </p>
               </div>
             </div>

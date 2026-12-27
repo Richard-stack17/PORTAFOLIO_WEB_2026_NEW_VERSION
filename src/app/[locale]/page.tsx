@@ -5,11 +5,16 @@ import Experience from '@/components/Experience';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import {setRequestLocale} from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
+import { getPublishedProjects } from '@/lib/portfolio-data';
 
-export default async function Home({ params }: { params: Promise<{locale: string}> }) {
+export const revalidate = 300;
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  const { projects } = await getPublishedProjects();
 
   return (
     <>
@@ -18,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{locale: string
         <Hero />
         <Expertise />
         <Experience />
-        <Projects />
+        <Projects projects={projects} locale={locale} />
         <Contact />
       </main>
       <Footer />
