@@ -258,14 +258,14 @@ INSERT INTO public.projects (
 ) VALUES
   (
     'infabeman-erp',
-    'INFABEMAN ERP — Minería, Flota & SUNAT',
-    'INFABEMAN ERP — Mining, Fleet & SUNAT',
-    'ERP empresarial en producción con CRM B2B Kanban, motor OCR (Gemini 2.5), flota minera, facturación SUNAT y conciliación SIRE.',
-    'Production enterprise ERP featuring a B2B Kanban CRM, Gemini 2.5 OCR engine, mining fleet ops, SUNAT e-invoicing, and SIRE reconciliation.',
-    'Sistema integral de gestión comercial, operativa y tributaria desarrollado para operación real en minería y flota bajo acuerdo de confidencialidad (NDA). Incluye embudo CRM Kanban con campañas UTM/ROI, OCR documental con IA, cotizaciones, órdenes de compra, mantenimiento de unidades y facturación electrónica SUNAT con notas de crédito y conciliación SIRE. Las capturas muestran el CRM con empresas 100% ficticias y la web corporativa pública infabeman.com.',
-    'End-to-end commercial, fleet operations, and tax management ERP running in live mining logistics under NDA. Features a B2B Kanban CRM with UTM/ROI campaign tracking, AI document OCR, quotes, purchase orders, fleet maintenance, and SUNAT electronic invoicing with credit notes and SIRE reconciliation. Screenshots showcase the CRM with synthetic companies and the public site infabeman.com.',
-    '["CRM B2B Kanban y lista filtrable con atribución de campañas UTM y cálculo de ROI", "Motor OCR integrado con Gemini 2.5 para extracción asistida de documentos operativos", "Facturación electrónica SUNAT (UBL/CDR), notas de crédito y conciliación contable SIRE", "Arquitectura modular en Next.js 16 + Supabase con Row Level Security (RLS)"]'::jsonb,
-    '["B2B Kanban CRM and filterable table with UTM campaign attribution and ROI tracking", "Integrated Gemini 2.5 OCR engine for assisted operational document extraction", "SUNAT electronic invoicing (UBL/CDR), credit notes, and SIRE tax reconciliation", "Modular Next.js 16 + Supabase architecture secured with Row Level Security (RLS)"]'::jsonb,
+    'INFABEMAN ERP — Cliente real en producción',
+    'INFABEMAN ERP — Production Client',
+    'Cliente real (Infabeman S.A. · infabeman.com): ERP de minería y flota en producción con CRM B2B, motor OCR (Gemini 2.5), SUNAT y SIRE.',
+    'Real production client (Infabeman S.A. · infabeman.com): live mining & fleet ERP featuring B2B CRM, Gemini 2.5 OCR, SUNAT e-invoicing, and SIRE.',
+    'Sistema integral desarrollado para un cliente real en operación (Infabeman S.A. · web pública infabeman.com) bajo acuerdo de confidencialidad (NDA). Integra Panel Principal de KPIs y flota, CRM Kanban con atribución UTM/ROI, OCR documental con IA, cotizaciones, órdenes de compra, mantenimiento vehicular, facturación electrónica SUNAT y conciliación SIRE. Por privacidad, los montos del panel real están censurados y las vistas del CRM usan empresas ficticias.',
+    'End-to-end ERP built for a real live client (Infabeman S.A. · public site infabeman.com) under NDA. Integrates executive KPI & fleet operations dashboard, B2B Kanban CRM with UTM/ROI tracking, AI document OCR, quotes, purchase orders, fleet maintenance, SUNAT electronic invoicing, and SIRE reconciliation. For confidentiality, live dashboard figures are blurred and CRM screenshots use synthetic companies.',
+    '["Cliente real en producción (Infabeman S.A. · infabeman.com) bajo NDA", "CRM B2B Kanban, lista filtrable y campañas UTM con cálculo de ROI", "Motor OCR integrado con Gemini 2.5 y facturación electrónica SUNAT (UBL/CDR) + SIRE", "Arquitectura modular Next.js 16 + Supabase PostgreSQL con RBAC y RLS"]'::jsonb,
+    '["Real production client deployment (Infabeman S.A. · infabeman.com) under NDA", "B2B Kanban CRM, filterable table, and UTM campaign ROI tracking", "Integrated Gemini 2.5 OCR engine plus SUNAT electronic invoicing (UBL/CDR) and SIRE", "Modular Next.js 16 + Supabase PostgreSQL architecture with RBAC and RLS"]'::jsonb,
     ARRAY['Next.js 16', 'TypeScript', 'Supabase', 'PostgreSQL RLS', 'Gemini 2.5 OCR', 'SUNAT UBL / SIRE', 'Tailwind CSS'],
     'ERP / FinTech',
     'private_case_study',
@@ -274,10 +274,11 @@ INSERT INTO public.projects (
     'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-kanban.png',
     ARRAY[
       'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-kanban.png',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/landing.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/login.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/panel-principal-nda.jpg',
       'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-lista.png',
-      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-detail.png',
-      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-campanas.png',
-      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/landing.jpg'
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/infabeman-erp/crm-campanas.png'
     ],
     true,
     1,

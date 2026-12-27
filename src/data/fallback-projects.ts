@@ -30,27 +30,27 @@ export const FALLBACK_PROJECTS: Project[] = [
   {
     id: 'fallback-infabeman-erp',
     slug: 'infabeman-erp',
-    title_es: 'INFABEMAN ERP — Minería, Flota & SUNAT',
-    title_en: 'INFABEMAN ERP — Mining, Fleet & SUNAT',
+    title_es: 'INFABEMAN ERP — Cliente real en producción',
+    title_en: 'INFABEMAN ERP — Production Client',
     summary_es:
-      'ERP empresarial en producción con CRM B2B Kanban, motor OCR (Gemini 2.5), flota minera, facturación SUNAT y conciliación SIRE.',
+      'Cliente real (Infabeman S.A. · infabeman.com): ERP de minería y flota en producción con CRM B2B, motor OCR (Gemini 2.5), SUNAT y SIRE.',
     summary_en:
-      'Production enterprise ERP featuring a B2B Kanban CRM, Gemini 2.5 OCR engine, mining fleet ops, SUNAT e-invoicing, and SIRE reconciliation.',
+      'Real production client (Infabeman S.A. · infabeman.com): live mining & fleet ERP featuring B2B CRM, Gemini 2.5 OCR, SUNAT e-invoicing, and SIRE.',
     description_es:
-      'Sistema integral de gestión comercial, operativa y tributaria desarrollado para operación real en minería y flota bajo acuerdo de confidencialidad (NDA). Incluye embudo CRM Kanban con campañas UTM/ROI, OCR documental con IA, cotizaciones, órdenes de compra, mantenimiento de unidades y facturación electrónica SUNAT con notas de crédito y conciliación SIRE. Las capturas muestran el CRM con empresas 100% ficticias y la web corporativa pública infabeman.com.',
+      'Sistema integral desarrollado para un cliente real en operación (Infabeman S.A. · web pública infabeman.com) bajo acuerdo de confidencialidad (NDA). Integra Panel Principal de KPIs y flota, CRM Kanban con atribución UTM/ROI, OCR documental con IA, cotizaciones, órdenes de compra, mantenimiento vehicular, facturación electrónica SUNAT y conciliación SIRE. Por privacidad, los montos del panel real están censurados y las vistas del CRM usan empresas ficticias.',
     description_en:
-      'End-to-end commercial, fleet operations, and tax management ERP running in live mining logistics under NDA. Features a B2B Kanban CRM with UTM/ROI campaign tracking, AI document OCR, quotes, purchase orders, fleet maintenance, and SUNAT electronic invoicing with credit notes and SIRE reconciliation. Screenshots showcase the CRM with synthetic companies and the public site infabeman.com.',
+      'End-to-end ERP built for a real live client (Infabeman S.A. · public site infabeman.com) under NDA. Integrates executive KPI & fleet operations dashboard, B2B Kanban CRM with UTM/ROI tracking, AI document OCR, quotes, purchase orders, fleet maintenance, SUNAT electronic invoicing, and SIRE reconciliation. For confidentiality, live dashboard figures are blurred and CRM screenshots use synthetic companies.',
     architecture_highlights_es: [
-      'CRM B2B Kanban y lista filtrable con atribución de campañas UTM y cálculo de ROI',
-      'Motor OCR integrado con Gemini 2.5 para extracción asistida de documentos operativos',
-      'Facturación electrónica SUNAT (UBL/CDR), notas de crédito y conciliación contable SIRE',
-      'Arquitectura modular en Next.js 16 + Supabase con Row Level Security (RLS)',
+      'Cliente real en producción (Infabeman S.A. · infabeman.com) bajo NDA',
+      'CRM B2B Kanban, lista filtrable y campañas UTM con cálculo de ROI',
+      'Motor OCR integrado con Gemini 2.5 y facturación electrónica SUNAT (UBL/CDR) + SIRE',
+      'Arquitectura modular Next.js 16 + Supabase PostgreSQL con RBAC y RLS',
     ],
     architecture_highlights_en: [
-      'B2B Kanban CRM and filterable table with UTM campaign attribution and ROI tracking',
-      'Integrated Gemini 2.5 OCR engine for assisted operational document extraction',
-      'SUNAT electronic invoicing (UBL/CDR), credit notes, and SIRE tax reconciliation',
-      'Modular Next.js 16 + Supabase architecture secured with Row Level Security (RLS)',
+      'Real production client deployment (Infabeman S.A. · infabeman.com) under NDA',
+      'B2B Kanban CRM, filterable table, and UTM campaign ROI tracking',
+      'Integrated Gemini 2.5 OCR engine plus SUNAT electronic invoicing (UBL/CDR) and SIRE',
+      'Modular Next.js 16 + Supabase PostgreSQL architecture with RBAC and RLS',
     ],
     tech_stack: [
       'Next.js 16',
@@ -68,10 +68,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     cover_image_url: `${MEDIA_BASE}/infabeman-erp/crm-kanban.png`,
     gallery_urls: [
       `${MEDIA_BASE}/infabeman-erp/crm-kanban.png`,
-      `${MEDIA_BASE}/infabeman-erp/crm-lista.png`,
-      `${MEDIA_BASE}/infabeman-erp/crm-detail.png`,
-      `${MEDIA_BASE}/infabeman-erp/crm-campanas.png`,
       `${MEDIA_BASE}/infabeman-erp/landing.jpg`,
+      `${MEDIA_BASE}/infabeman-erp/login.jpg`,
+      `${MEDIA_BASE}/infabeman-erp/panel-principal-nda.jpg`,
+      `${MEDIA_BASE}/infabeman-erp/crm-lista.png`,
+      `${MEDIA_BASE}/infabeman-erp/crm-campanas.png`,
     ],
     featured: true,
     display_order: 1,
