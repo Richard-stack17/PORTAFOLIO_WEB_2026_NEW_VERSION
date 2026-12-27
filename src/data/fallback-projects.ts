@@ -114,7 +114,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     category: 'ERP / POS',
     visibility_type: 'public_demo',
     demo_url: 'https://loomflow-erp-demo.vercel.app',
-    repo_url: null,
+    repo_url: 'https://github.com/Richard-stack17/loomflow-erp-demo',
     cover_image_url: `${MEDIA_BASE}/loomflow-erp/dashboard.jpg`,
     gallery_urls: [
       `${MEDIA_BASE}/loomflow-erp/dashboard.jpg`,
@@ -231,6 +231,58 @@ export const FALLBACK_PROJECTS: Project[] = [
     published: true,
   },
   {
+    id: 'fallback-impulso-knowledge-base',
+    slug: 'impulso-knowledge-base',
+    title_es: 'IMPULSO — Segunda Memoria y Aprendizaje TI',
+    title_en: 'IMPULSO — Personal Learning & Knowledge PWA',
+    summary_es:
+      'Plataforma multiplataforma (Web PWA + Android Kotlin) de gestión del conocimiento TI, captura rápida, simulador de incidentes y calendario .ics.',
+    summary_en:
+      'Cross-platform (Web PWA + Kotlin Android) IT knowledge system with quick capture, incident simulator, skill matrix, and .ics study calendar.',
+    description_es:
+      'Sistema personal de aprendizaje y crecimiento profesional disponible como Web PWA con modo demo local interactivo (Next.js 16 + Supabase) y app Android nativa (Kotlin + Jetpack Compose + Firestore). Permite capturar enlaces y notas por voz con clasificación automática, administrar una biblioteca por plataforma/estado, autoevaluar 16 competencias (niveles 0–5), practicar con un entrenador de situaciones reales de soporte/desarrollo y auto-agendar bloques exportables a Google Calendar (.ics).',
+    description_en:
+      'Personal learning and career growth system built as a Web PWA with an interactive local demo mode (Next.js 16 + Supabase) and a native Android app (Kotlin + Jetpack Compose + Firestore). Features instant link/voice capture with auto-classification, filterable knowledge library, 16-skill self-assessment matrix (levels 0–5), real-world IT incident simulator, and weekly auto-scheduled .ics study blocks.',
+    architecture_highlights_es: [
+      'Captura rápida de links (YouTube, GitHub, LinkedIn, docs) y dictado por voz con clasificación automática',
+      'Entrenador interactivo de 8 situaciones reales de soporte TI y desarrollo con puntuación',
+      'Matriz de 16 competencias y rutas A–F con calendario de estudio auto-agendable (.ics)',
+      'Arquitectura multiplataforma: Web PWA (Next.js 16 + Supabase) y Android nativo (Kotlin + Compose)',
+    ],
+    architecture_highlights_en: [
+      'Quick link capture (YouTube, GitHub, LinkedIn, docs) and voice notes with auto-classification',
+      'Interactive trainer featuring 8 scored real-world IT support and development scenarios',
+      '16-skill competency matrix and A–F learning tracks with .ics study block auto-scheduling',
+      'Cross-platform architecture: Web PWA (Next.js 16 + Supabase) and native Android (Kotlin + Compose)',
+    ],
+    tech_stack: [
+      'Next.js 16 PWA',
+      'React 19',
+      'TypeScript',
+      'Supabase',
+      'Kotlin',
+      'Jetpack Compose',
+      'Firebase Firestore',
+      'Tailwind CSS v4',
+    ],
+    category: 'Productivity / EdTech',
+    visibility_type: 'public_demo',
+    demo_url: 'https://impulso-web-pwa.vercel.app',
+    repo_url: null,
+    cover_image_url: `${MEDIA_BASE}/impulso-knowledge-base/home.jpg`,
+    gallery_urls: [
+      `${MEDIA_BASE}/impulso-knowledge-base/home.jpg`,
+      `${MEDIA_BASE}/impulso-knowledge-base/library.jpg`,
+      `${MEDIA_BASE}/impulso-knowledge-base/trainer.jpg`,
+      `${MEDIA_BASE}/impulso-knowledge-base/skills.jpg`,
+      `${MEDIA_BASE}/impulso-knowledge-base/calendar.jpg`,
+      `${MEDIA_BASE}/impulso-knowledge-base/capture.jpg`,
+    ],
+    featured: true,
+    display_order: 5,
+    published: true,
+  },
+  {
     id: 'fallback-banking-fraud-ai',
     slug: 'banking-fraud-ai',
     title_es: 'Detección de Fraude Bancario con IA',
@@ -273,7 +325,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     cover_image_url: `${MEDIA_BASE}/banking-fraud-ai/architecture.jpg`,
     gallery_urls: [`${MEDIA_BASE}/banking-fraud-ai/architecture.jpg`],
     featured: false,
-    display_order: 5,
+    display_order: 6,
     published: true,
   },
   {
@@ -309,7 +361,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     cover_image_url: '/img/projects/bi/image.png',
     gallery_urls: ['/img/projects/bi/image.png', '/img/projects/bi/image2.png'],
     featured: false,
-    display_order: 6,
+    display_order: 7,
     published: true,
   },
   {
@@ -352,7 +404,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     cover_image_url: '/img/projects/web/image.png',
     gallery_urls: ['/img/projects/web/image.png', '/img/projects/web/image2.png'],
     featured: false,
-    display_order: 7,
+    display_order: 8,
     published: true,
   },
 ];

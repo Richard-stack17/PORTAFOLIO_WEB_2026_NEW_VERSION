@@ -297,7 +297,7 @@ INSERT INTO public.projects (
     'ERP / POS',
     'public_demo',
     'https://loomflow-erp-demo.vercel.app',
-    NULL,
+    'https://github.com/Richard-stack17/loomflow-erp-demo',
     'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/loomflow-erp/dashboard.jpg',
     ARRAY[
       'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/loomflow-erp/dashboard.jpg',
@@ -365,6 +365,34 @@ INSERT INTO public.projects (
     true
   ),
   (
+    'impulso-knowledge-base',
+    'IMPULSO — Segunda Memoria y Aprendizaje TI',
+    'IMPULSO — Personal Learning & Knowledge PWA',
+    'Plataforma multiplataforma (Web PWA + Android Kotlin) de gestión del conocimiento TI, captura rápida, simulador de incidentes y calendario .ics.',
+    'Cross-platform (Web PWA + Kotlin Android) IT knowledge system with quick capture, incident simulator, skill matrix, and .ics study calendar.',
+    'Sistema personal de aprendizaje y crecimiento profesional disponible como Web PWA con modo demo local interactivo (Next.js 16 + Supabase) y app Android nativa (Kotlin + Jetpack Compose + Firestore). Permite capturar enlaces y notas por voz con clasificación automática, administrar una biblioteca por plataforma/estado, autoevaluar 16 competencias (niveles 0–5), practicar con un entrenador de situaciones reales de soporte/desarrollo y auto-agendar bloques exportables a Google Calendar (.ics).',
+    'Personal learning and career growth system built as a Web PWA with an interactive local demo mode (Next.js 16 + Supabase) and a native Android app (Kotlin + Jetpack Compose + Firestore). Features instant link/voice capture with auto-classification, filterable knowledge library, 16-skill self-assessment matrix (levels 0–5), real-world IT incident simulator, and weekly auto-scheduled .ics study blocks.',
+    '["Captura rápida de links (YouTube, GitHub, LinkedIn, docs) y dictado por voz con clasificación automática", "Entrenador interactivo de 8 situaciones reales de soporte TI y desarrollo con puntuación", "Matriz de 16 competencias y rutas A–F con calendario de estudio auto-agendable (.ics)", "Arquitectura multiplataforma: Web PWA (Next.js 16 + Supabase) y Android nativo (Kotlin + Compose)"]'::jsonb,
+    '["Quick link capture (YouTube, GitHub, LinkedIn, docs) and voice notes with auto-classification", "Interactive trainer featuring 8 scored real-world IT support and development scenarios", "16-skill competency matrix and A–F learning tracks with .ics study block auto-scheduling", "Cross-platform architecture: Web PWA (Next.js 16 + Supabase) and native Android (Kotlin + Compose)"]'::jsonb,
+    ARRAY['Next.js 16 PWA', 'React 19', 'TypeScript', 'Supabase', 'Kotlin', 'Jetpack Compose', 'Firebase Firestore', 'Tailwind CSS v4'],
+    'Productivity / EdTech',
+    'public_demo',
+    'https://impulso-web-pwa.vercel.app',
+    NULL,
+    'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/home.jpg',
+    ARRAY[
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/home.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/library.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/trainer.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/skills.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/calendar.jpg',
+      'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/impulso-knowledge-base/capture.jpg'
+    ],
+    true,
+    5,
+    true
+  ),
+  (
     'banking-fraud-ai',
     'Detección de Fraude Bancario con IA',
     'Banking Fraud Detection AI',
@@ -384,7 +412,7 @@ INSERT INTO public.projects (
       'https://rpiekhvxzvlvkusmxalz.supabase.co/storage/v1/object/public/portfolio-media/projects/banking-fraud-ai/architecture.jpg'
     ],
     false,
-    5,
+    6,
     true
   ),
   (
@@ -405,7 +433,7 @@ INSERT INTO public.projects (
     '/img/projects/bi/image.png',
     ARRAY['/img/projects/bi/image.png', '/img/projects/bi/image2.png'],
     false,
-    6,
+    7,
     true
   ),
   (
@@ -426,7 +454,7 @@ INSERT INTO public.projects (
     '/img/projects/web/image.png',
     ARRAY['/img/projects/web/image.png', '/img/projects/web/image2.png'],
     false,
-    7,
+    8,
     true
   )
 ON CONFLICT (slug) DO UPDATE SET
